@@ -1,0 +1,9 @@
+{
+  "name": "HIROへんしん｜せかいいちのへんしんカメラ",
+  "short_name": "HIROへんしん",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0A1628",
+  "theme_color": "#0A1628",
+  "orientation": "portrait"
+}

@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>HIROへんしん v3.0 ULTRA｜リアルAIへんしんカメラ</title>
+<title>HIROへんしん v3.1 ULTRA｜リアルAIへんしんカメラ</title>
 <style>
   :root {
     --navy-deep: #060E1D;
@@ -895,7 +895,7 @@
     <div class="h-emblem">H</div>
     <div class="brand-text">
       <div class="brand-title">HIROへんしん</div>
-      <div class="brand-sub">リアルAI へんしんカメラ v3.0</div>
+      <div class="brand-sub">リアルAI へんしんカメラ v3.1</div>
     </div>
   </div>
   <div class="header-actions">
@@ -1099,7 +1099,7 @@
       <input type="url" id="cfgWorkerUrl" class="text-field" placeholder="https://hirohenshin-api.〇〇.workers.dev">
 
       <label class="field-label">② 直接テスト用 Gemini APIキー（無料枠キーのみ）</label>
-      <input type="password" id="cfgDirectKey" class="text-field" placeholder="AIzaSy...">
+      <input type="password" id="cfgDirectKey" class="text-field" placeholder="AQ.〜 または AIzaSy...（AI Studioキー）">
 
       <label class="field-label">③ 画像生成モデル指定（空欄＝利用可能モデルを自動探索）</label>
       <input type="text" id="cfgModel" class="text-field" placeholder="空欄推奨（例: gemini-2.5-flash-image）">
@@ -1766,49 +1766,81 @@
   // ==============================
   // 7. REAL AI ENGINE CALLER (Auto Model Discovery + Likeness Control)
   // ==============================
+  function buildEndpointsForKey(apiKey, model) {
+    const encModel = encodeURIComponent(model);
+    const encKey = encodeURIComponent(apiKey);
+    const isAQ = apiKey.startsWith('AQ.');
+    const list = [
+      {
+        label: 'AIStudio(header)',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encModel}:generateContent`,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+      },
+      {
+        label: 'AIStudio(query)',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encModel}:generateContent?key=${encKey}`,
+        headers: { 'Content-Type': 'application/json' }
+      }
+    ];
+    if (isAQ) {
+      list.push({
+        label: 'Express(aiplatform)',
+        url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${encModel}:generateContent?key=${encKey}`,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return list;
+  }
+
   async function callDirectGeminiImage(apiKey, promptText, base64Data) {
     const models = state.cfg.model && state.cfg.model.trim()
       ? [state.cfg.model.trim(), ...DEFAULT_MODELS.filter(m => m !== state.cfg.model.trim())]
       : [...DEFAULT_MODELS];
 
-    // Also try to discover any newer image-capable model dynamically if defaults fail
+    const payload = JSON.stringify({
+      contents: [{
+        role: 'user',
+        parts: [
+          { text: promptText },
+          { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+        ]
+      }],
+      generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+    });
+
     const errors = [];
     for (const model of models) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      try {
-        const resp = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{
-              parts: [
-                { text: promptText },
-                { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
-              ]
-            }],
-            generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
-          })
-        });
-        const data = await resp.json();
-        const cand = data?.candidates?.[0];
-        const parts = cand?.content?.parts || [];
-        const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
-        if (imgPart) {
-          return {
-            imageBase64: imgPart.inlineData.data,
-            mimeType: imgPart.inlineData.mimeType || 'image/png',
-            model,
-            mode: 'direct'
-          };
+      const endpoints = buildEndpointsForKey(apiKey, model);
+      for (const ep of endpoints) {
+        try {
+          const resp = await fetch(ep.url, {
+            method: 'POST',
+            headers: ep.headers,
+            body: payload
+          });
+          const data = await resp.json();
+          const cand = data?.candidates?.[0];
+          const parts = cand?.content?.parts || [];
+          const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+          if (imgPart) {
+            return {
+              imageBase64: imgPart.inlineData.data,
+              mimeType: imgPart.inlineData.mimeType || 'image/png',
+              model: `${model} (${ep.label})`,
+              mode: 'direct'
+            };
+          }
+          const reason = data?.error?.message || cand?.finishReason || '画像が返りませんでした';
+          errors.push(`${model}[${ep.label}]: ${reason}`);
+          if (resp.status === 404 || resp.status === 429) {
+            if (ep.label === 'AIStudio(header)') continue;
+          }
+        } catch (e) {
+          errors.push(`${model}[${ep.label}]: ${e.message}`);
         }
-        const reason = data?.error?.message || cand?.finishReason || '画像が返りませんでした';
-        errors.push(`${model}: ${reason}`);
-        if (resp.status === 400 && /API key not valid/i.test(reason)) break;
-      } catch (e) {
-        errors.push(`${model}: ${e.message}`);
       }
     }
-    throw new Error(errors.join(' / '));
+    throw new Error(errors.slice(0, 4).join(' / '));
   }
 
   let progressTimer = null;
@@ -1986,18 +2018,45 @@
     }
 
     if (dKey) {
-      try {
-        const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(dKey)}`);
-        const j = await r.json();
-        if (!r.ok) {
-          diag.textContent = `❌ APIキーエラー (${r.status}): ${j?.error?.message || '無効なキーです'}`;
-          return;
+      const logs = [];
+      for (const mode of ['header', 'query']) {
+        try {
+          const url = mode === 'header'
+            ? 'https://generativelanguage.googleapis.com/v1beta/models'
+            : `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(dKey)}`;
+          const opts = mode === 'header' ? { headers: { 'x-goog-api-key': dKey } } : {};
+          const r = await fetch(url, opts);
+          const j = await r.json();
+          if (r.ok) {
+            const imgModels = (j.models || []).map(m => m.name.replace('models/', '')).filter(n => /image/i.test(n));
+            diag.textContent = `✅ Gemini APIキー有効！（${mode}認証OK）\n利用可能な画像モデル一覧:\n${imgModels.length ? imgModels.join('\n') : '※imageモデル一覧は空ですが、自動候補で変身可能です'}\n\nそのまま「💾 保存する」を押して変身を試してください！`;
+            return;
+          }
+          logs.push(`AIStudio(${mode}) ${r.status}: ${j?.error?.message || 'error'}`);
+        } catch (e) {
+          logs.push(`AIStudio(${mode}): ${e.message}`);
         }
-        const imgModels = (j.models || []).map(m => m.name.replace('models/', '')).filter(n => /image/i.test(n));
-        diag.textContent = `✅ Gemini APIキー有効！\n利用可能な画像モデル一覧:\n${imgModels.length ? imgModels.join('\n') : '※imageモデルが見つかりませんでした'}\n\n※上の名前を③欄に入れるか、空欄のまま保存してください。`;
-      } catch (e) {
-        diag.textContent = `❌ 通信エラー: ${e.message}`;
       }
+
+      if (dKey.startsWith('AQ.')) {
+        try {
+          const r = await fetch(`https://aiplatform.googleapis.com/v1/publishers/google/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(dKey)}`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: [{ text: 'OK' }] }] })
+          });
+          const j = await r.json();
+          if (r.ok) {
+            diag.textContent = `✅ AQ.キー接続OK！（Expressルート開通）\nそのまま「💾 保存する」を押してリアル変身を試してください！`;
+            return;
+          }
+          logs.push(`Express ${r.status}: ${j?.error?.message || 'error'}`);
+        } catch (e) {
+          logs.push(`Express: ${e.message}`);
+        }
+      }
+
+      diag.textContent = `❌ 接続テスト失敗:\n${logs.join('\n')}\n\n※AI Studioの「cURLクイックスタートをコピー」をGeminiに貼ってくれれば100%合わせます！`;
       return;
     }
     diag.textContent = '⚠️ ①Worker URL か ②Gemini APIキー を入力してから押してください。';

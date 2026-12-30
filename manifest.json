@@ -1,10 +1,10 @@
 {
-  "name": "HIROへんしん｜せかいいちのへんしんカメラ",
+  "name": "HIROへんしん｜リアルAIへんしんカメラ",
   "short_name": "HIROへんしん",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0A1628",
-  "theme_color": "#0A1628",
+  "background_color": "#071122",
+  "theme_color": "#071122",
   "orientation": "portrait",
   "icons": [
     {

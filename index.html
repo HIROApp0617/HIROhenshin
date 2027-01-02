@@ -11,7 +11,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="icon" type="image/png" sizes="512x512" href="icon.png">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<title>HIROへんしん v4.0 PRO｜リアルAIへんしんスタジオ</title>
+<title>HIROへんしん v4.1｜リアルAIへんしんカメラ</title>
 <style>
   :root {
     --navy-deep: #060E1D;
@@ -54,10 +54,10 @@
     color: var(--white);
     font-family: -apple-system, BlinkMacSystemFont, "Hiragino Maru Gothic ProN", "Hiragino Sans", "Yu Gothic", sans-serif;
     min-height: 100dvh;
-    padding-bottom: calc(96px + env(safe-area-inset-bottom));
+    padding-bottom: calc(94px + env(safe-area-inset-bottom));
   }
 
-  /* ===== HEADER ===== */
+  /* ===== HEADER (Strict 320px+ portrait safe) ===== */
   .app-header {
     position: sticky;
     top: 0;
@@ -152,6 +152,16 @@
     color: var(--navy-deep);
     border-color: #FFF4B8;
   }
+  .icon-btn.warn {
+    border-color: #FF8A65;
+    background: rgba(255, 92, 92, 0.25);
+    color: #FFD6C9;
+    animation: pulseWarn 1.5s infinite;
+  }
+  @keyframes pulseWarn {
+    0%, 100% { box-shadow: 0 0 0 rgba(255, 92, 92, 0); }
+    50% { box-shadow: 0 0 12px rgba(255, 92, 92, 0.7); }
+  }
 
   /* ===== NAVIGATION TABS ===== */
   .nav-tabs {
@@ -182,6 +192,40 @@
     color: var(--navy-deep);
     border-color: #FFF6C8;
     box-shadow: 0 4px 14px rgba(212, 175, 55, 0.35);
+  }
+
+  /* ===== SETUP ALERT BANNER ===== */
+  .banner-wrap {
+    width: 100%;
+    max-width: 960px;
+    margin: 6px auto 0;
+    padding: 0 12px;
+  }
+  .setup-banner {
+    width: 100%;
+    padding: 11px 12px;
+    border-radius: 14px;
+    background: linear-gradient(135deg, rgba(255, 92, 92, 0.2), rgba(212, 175, 55, 0.18));
+    border: 1.5px solid rgba(255, 138, 101, 0.85);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.45;
+  }
+  @media (min-width: 600px) {
+    .setup-banner { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  .setup-banner button {
+    border: none;
+    border-radius: 11px;
+    background: linear-gradient(135deg, #FFD859, #F5A623);
+    color: var(--navy-deep);
+    font-weight: 900;
+    font-size: 13px;
+    padding: 9px 14px;
+    cursor: pointer;
+    flex-shrink: 0;
   }
 
   /* ===== MAIN LAYOUT ===== */
@@ -239,24 +283,24 @@
     padding: 3px 8px;
     border-radius: 999px;
     font-weight: 800;
-    background: rgba(212, 175, 55, 0.2);
-    border: 1px solid var(--gold-bright);
-    color: var(--gold-bright);
-  }
-  .status-pill.api {
     background: rgba(0, 230, 118, 0.16);
-    border-color: var(--green);
+    border: 1px solid var(--green);
     color: #93FFBF;
   }
+  .status-pill.off {
+    background: rgba(255, 92, 92, 0.18);
+    border-color: #FF8A65;
+    color: #FFD0C0;
+  }
 
-  /* ===== STAGE ===== */
+  /* ===== STAGE (Portrait-Optimized Height) ===== */
   .stage-outer { width: 100%; display: flex; justify-content: center; }
   .stage-wrap {
     position: relative;
     width: 100%;
     max-width: 390px;
     aspect-ratio: 3 / 4;
-    max-height: 52dvh;
+    max-height: 54dvh;
     border-radius: 16px;
     overflow: hidden;
     background: radial-gradient(circle at 50% 35%, #16305A 0%, #091529 70%, #050C18 100%);
@@ -273,7 +317,7 @@
   }
   .stage-placeholder { text-align: center; padding: 18px; color: #C5D8EF; }
   .stage-placeholder .big-emoji {
-    font-size: 50px; display: block; margin-bottom: 8px;
+    font-size: 52px; display: block; margin-bottom: 8px;
     animation: floatY 2.4s ease-in-out infinite;
   }
   @keyframes floatY { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-6px);} }
@@ -322,14 +366,23 @@
   }
   @keyframes scanMove { 0%{top:6%;opacity:0.2;} 50%{top:92%;opacity:1;} 100%{top:6%;opacity:0.2;} }
   .magic-ring {
-    width: 70px; height: 70px; border-radius: 50%;
+    width: 74px; height: 74px; border-radius: 50%;
     border: 5px solid rgba(255,255,255,0.16);
     border-top-color: var(--gold-bright); border-right-color: var(--cyan);
-    animation: spin 0.75s linear infinite; margin-bottom: 12px;
+    animation: spin 0.75s linear infinite; margin-bottom: 14px;
   }
   @keyframes spin { to { transform: rotate(360deg); } }
-  .magic-text { font-size: 16px; font-weight: 900; color: var(--gold-bright); }
+  .magic-text { font-size: 17px; font-weight: 900; color: var(--gold-bright); }
   .magic-sub { font-size: 12px; margin-top: 6px; color: #D8ECFF; font-weight: 700; line-height: 1.5; }
+  .magic-progress {
+    width: 78%; height: 6px; border-radius: 999px;
+    background: rgba(255,255,255,0.14); margin-top: 12px; overflow: hidden;
+  }
+  .magic-progress-bar {
+    height: 100%; width: 15%; border-radius: 999px;
+    background: linear-gradient(90deg, var(--cyan), var(--gold-bright), var(--pink));
+    transition: width 0.5s ease;
+  }
 
   /* ===== BUTTONS ===== */
   .photo-btns {
@@ -362,40 +415,16 @@
   .btn-album { background: linear-gradient(135deg, #FF5E8E, #FF8FA8); color: #FFF; box-shadow: 0 4px 12px rgba(255,94,142,0.35); }
   .btn-transform {
     padding: 14px 10px;
-    font-size: 15px;
+    font-size: 16px;
     background: linear-gradient(135deg, #FFE066 0%, #FF9F1C 52%, #FF4D94 100%);
     color: var(--navy-deep);
     border: 2px solid #FFF7CC;
     box-shadow: 0 6px 22px rgba(255,159,28,0.48);
   }
-  .btn-import {
-    background: linear-gradient(135deg, #00E676, #00B248);
-    color: #041A0C;
-    border: 1.5px solid #B9FFDA;
-    box-shadow: 0 4px 14px rgba(0, 230, 118, 0.35);
-  }
   .btn-save { background: linear-gradient(135deg, #00D26A, #009E4F); color: #FFF; }
   .btn-share { background: linear-gradient(135deg, #D4AF37, #F9DC75); color: var(--navy-deep); }
   .btn-chain { background: linear-gradient(135deg, #7C4DFF, #00B0FF); color: #FFF; }
   .btn-reroll { background: rgba(255,255,255,0.11); border: 1.5px solid rgba(212,175,55,0.55); color: var(--gold-bright); }
-
-  /* ===== STUDIO IMPORT QUICK BAR (Visible in Gemini Pro mode) ===== */
-  .studio-import-bar {
-    margin-top: 8px;
-    padding: 9px 10px;
-    border-radius: 13px;
-    background: rgba(0, 230, 118, 0.1);
-    border: 1.5px dashed rgba(0, 230, 118, 0.55);
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
-  .studio-import-bar .hint {
-    font-size: 11px;
-    color: #C7FFE0;
-    font-weight: 800;
-    line-height: 1.4;
-  }
 
   /* ===== RESULT CONTROLS ===== */
   .frame-bar {
@@ -431,7 +460,6 @@
   /* ===== SELECTORS ===== */
   .sub-label { font-size: 11px; font-weight: 800; color: #9EC5EE; margin: 0 0 5px; }
   .pill-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px; width: 100%; }
-  .pill-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px; width: 100%; }
   .pill {
     min-width: 0; padding: 8px 4px; border-radius: 11px;
     border: 1.5px solid rgba(255,255,255,0.18); background: rgba(255,255,255,0.05);
@@ -537,26 +565,6 @@
     background: rgba(0,229,255,0.1); border: 1px solid rgba(0,229,255,0.35);
     font-size: 12px; line-height: 1.55; color: #D7F5FF; word-break: break-word;
   }
-  .step-card {
-    background: rgba(7, 17, 34, 0.85);
-    border: 1.5px solid rgba(212, 175, 55, 0.4);
-    border-radius: 14px;
-    padding: 11px;
-    margin-top: 10px;
-  }
-  .step-head {
-    font-size: 12px; font-weight: 900; color: var(--gold-bright); margin-bottom: 6px;
-    display: flex; align-items: center; gap: 6px;
-  }
-  .step-badge {
-    background: var(--gold); color: var(--navy-deep); font-size: 10px; font-weight: 900;
-    padding: 2px 7px; border-radius: 999px;
-  }
-  .prompt-preview {
-    width: 100%; min-height: 76px; max-height: 120px; padding: 8px 10px;
-    border-radius: 10px; background: #040B18; border: 1px solid rgba(255,255,255,0.18);
-    color: #CFE0F5; font-size: 12px; line-height: 1.45; resize: none; font-family: inherit;
-  }
   .diag-box {
     margin-top: 10px; padding: 10px; border-radius: 11px; background: #071224;
     border: 1px solid rgba(255,255,255,0.18); font-size: 11px; line-height: 1.55;
@@ -582,12 +590,12 @@
     <div class="h-emblem">H</div>
     <div class="brand-text">
       <div class="brand-title">HIROへんしん</div>
-      <div class="brand-sub">Gemini Pro直結スタジオ v4.0</div>
+      <div class="brand-sub">アプリ内完結 リアルAIカメラ v4.1</div>
     </div>
   </div>
   <div class="header-actions">
     <button class="icon-btn active" id="btnSound">🔊 音ON</button>
-    <button class="icon-btn" id="btnParent">⚙️ 設定</button>
+    <button class="icon-btn" id="btnParent">⚙️ AI設定</button>
   </div>
 </header>
 
@@ -595,6 +603,16 @@
   <button class="nav-tab active" data-tab="studio">📸 リアルへんしん</button>
   <button class="nav-tab" data-tab="zukan">📖 ずかん (<span id="zukanCount">0</span>)</button>
 </nav>
+
+<div class="banner-wrap hidden" id="setupBannerWrap">
+  <div class="setup-banner">
+    <div>
+      <b>⚡ アプリ内でワンタップ変身する設定（あと1ステップ）</b><br>
+      「⚙️ AI設定」から Cloudflare Worker URL または Gemini APIキーを入れると、外部画面に飛ばずこのアプリ内だけで変身できます！
+    </div>
+    <button id="btnBannerSetup">⚙️ 今すぐAI設定</button>
+  </div>
+</div>
 
 <main class="container">
   <!-- TAB 1: STUDIO -->
@@ -604,15 +622,15 @@
     <div class="panel">
       <div class="section-title">
         <span>① しゃしんを とる・えらぶ</span>
-        <span class="status-pill" id="engineStatusPill">👑 Pro直結（追加0円）</span>
+        <span class="status-pill off" id="aiStatusPill">⚠️ AI未接続</span>
       </div>
 
       <div class="stage-outer">
         <div class="stage-wrap" id="stageWrap">
           <div class="stage-placeholder" id="stagePlaceholder">
             <span class="big-emoji">📸✨</span>
-            <div style="font-size:16px;font-weight:900;color:#FFD859;margin-bottom:5px;">最高画質リアルAIで へんしん！</div>
-            <div style="font-size:12px;line-height:1.55;">おじいちゃん・おばあちゃん・あかちゃん・<br>せんとうき・ヒーローまで 本物ソックリ！<br><span style="color:#00E5FF;font-size:11px;">契約中のGoogle AI Pro内で 追加0円</span></div>
+            <div style="font-size:16px;font-weight:900;color:#FFD859;margin-bottom:5px;">アプリ内ワンタップで リアルへんしん！</div>
+            <div style="font-size:12px;line-height:1.55;">おじいちゃん・おばあちゃん・あかちゃん・<br>せんとうき・ヒーローまで 本物ソックリ！</div>
           </div>
 
           <img id="imgAfter" class="stage-img hidden" alt="変身プレビュー">
@@ -630,29 +648,23 @@
             <input type="range" id="compareRange" class="compare-range" min="0" max="100" value="50">
           </div>
 
-          <!-- Loading Scan Overlay (for API mode or card rendering) -->
+          <!-- High-Tech AI Scan Loading Overlay -->
           <div class="magic-overlay" id="magicOverlay">
             <div class="scan-beam"></div>
             <div class="magic-ring"></div>
-            <div class="magic-text" id="magicText">HIROカードを作成中…</div>
-            <div class="magic-sub" id="magicSub">前後2枚コラージュとカード枠を仕上げています</div>
+            <div class="magic-text" id="magicText">リアルAIで へんしん中…</div>
+            <div class="magic-sub" id="magicSub">かお・めもと・ひかりを せいみつ解析中…<br>（約6〜15秒 そのまま待っててね）</div>
+            <div class="magic-progress"><div class="magic-progress-bar" id="magicBar"></div></div>
           </div>
         </div>
       </div>
 
       <input type="file" id="inputCamera" accept="image/*" capture="user" class="hidden">
       <input type="file" id="inputAlbum" accept="image/*" class="hidden">
-      <input type="file" id="inputImportResult" accept="image/*" class="hidden">
 
       <div class="photo-btns">
         <button class="big-btn btn-camera" id="btnTakePhoto">📷 カメラでとる</button>
         <button class="big-btn btn-album" id="btnPickAlbum">🖼️ えらぶ</button>
-      </div>
-
-      <!-- Direct Result Import Box (for Gemini Pro Studio Mode) -->
-      <div class="studio-import-bar" id="studioImportBar">
-        <div class="hint">✨ Geminiで作った変身写真を読み込むと、HIROゴールドカード＆前後2枚比較＆ずかんが一発完成！</div>
-        <button class="big-btn btn-import" id="btnQuickImport">📥 Geminiで作った変身写真を読み込む</button>
       </div>
 
       <!-- Result View Mode Switch -->
@@ -671,7 +683,7 @@
         <button class="big-btn btn-save" id="btnSaveZukan">📖 ずかん保存</button>
         <button class="big-btn btn-share" id="btnDownload">⬇️ 写真保存</button>
         <button class="big-btn btn-chain" id="btnChainUse">🔁 この姿から再変身</button>
-        <button class="big-btn btn-reroll" id="btnReroll">✨ もう一度変身</button>
+        <button class="big-btn btn-reroll" id="btnReroll">🎲 別パターン作成</button>
       </div>
     </div>
 
@@ -679,7 +691,7 @@
     <div class="panel">
       <div class="section-title">
         <span>② なにに へんしんする？</span>
-        <span style="font-size:10px;color:#9EC5EE;flex-shrink:0;" id="modeHintLabel">サブスク内0円・最高画質</span>
+        <span style="font-size:10px;color:#9EC5EE;flex-shrink:0;" id="aiQuotaLabel">AI未設定</span>
       </div>
 
       <div class="sub-label">👤 せいべつ（おじいちゃん／おばあちゃん自動切替）</div>
@@ -715,7 +727,7 @@
       </div>
 
       <div class="desktop-transform-wrap">
-        <button class="big-btn btn-transform" id="btnTransformDesktop">👑 最強プロンプト作成 ＆ Gemini起動！</button>
+        <button class="big-btn btn-transform" id="btnTransformDesktop">✨ リアルAI へんしん スタート！ ✨</button>
       </div>
     </div>
   </section>
@@ -737,48 +749,7 @@
 
 <!-- MOBILE STICKY BOTTOM DOCK -->
 <div class="mobile-dock" id="mobileDock">
-  <button class="big-btn btn-transform" id="btnTransformMobile">👑 最強プロンプト作成 ＆ Gemini起動！</button>
-</div>
-
-<!-- GEMINI PRO LAUNCH SHEET MODAL (The smooth 3-step studio bridge!) -->
-<div class="modal-bg" id="geminiLaunchModal">
-  <div class="modal-box">
-    <div class="modal-title">
-      <span id="glTitle">👑 Gemini Pro で最高画質へんしん</span>
-      <button class="icon-btn" id="glClose">✕ とじる</button>
-    </div>
-
-    <div class="note-box" style="margin-top:0;">
-      <b>💰 追加料金0円（契約中の Google AI Pro サブスク内で動作）</b><br>
-      いま選んだテーマの<b>超リアル専用プロンプトを自動コピー済み</b>です！下の順番でタップするだけで、あの本物ソックリ写真が作れます。
-    </div>
-
-    <div class="step-card">
-      <div class="step-head"><span class="step-badge">STEP 1</span> プロンプト確認（コピー済み✅）</div>
-      <textarea id="glPromptBox" class="prompt-preview" readonly></textarea>
-      <div class="photo-btns" style="margin-top:7px;">
-        <button class="big-btn btn-reroll" id="glRecopy">📋 もう1回コピー</button>
-        <button class="big-btn btn-camera" id="glSaveSource">💾 元写真を保存</button>
-      </div>
-      <div style="font-size:10px;color:#9EC5EE;margin-top:5px;">※「カメラでとる」で撮った写真は、右の「元写真を保存」を押しておくとGeminiで選びやすいよ！</div>
-    </div>
-
-    <div class="step-card">
-      <div class="step-head"><span class="step-badge">STEP 2</span> Geminiを開いて写真＋貼り付け送信</div>
-      <button class="big-btn btn-transform" id="glOpenGemini" style="font-size:14px;padding:12px;">🚀 Geminiを開く（サブスク内0円）</button>
-      <div style="font-size:11px;color:#D2E3F8;margin-top:6px;line-height:1.45;">
-        ① Geminiで「＋」から元写真を選ぶ<br>
-        ② 入力欄を長押し→<b>ペースト</b>して送信！<br>
-        ③ できたリアル画像を長押しして<b>「写真に保存」</b>
-      </div>
-    </div>
-
-    <div class="step-card" style="border-color: rgba(0, 230, 118, 0.7);">
-      <div class="step-head" style="color:#8CFFBE;"><span class="step-badge" style="background:#00E676;">STEP 3</span> アプリに戻ってHIROカード化！</div>
-      <button class="big-btn btn-import" id="glImportNow">📥 できた変身写真を読み込む</button>
-      <div style="font-size:10px;color:#C7FFE0;margin-top:5px;">読み込んだ瞬間、HIROゴールドカード・前後2枚比較・指スライド比較・ずかん登録まで全自動で仕上がります！</div>
-    </div>
-  </div>
+  <button class="big-btn btn-transform" id="btnTransformMobile">✨ リアルAI へんしん スタート！ ✨</button>
 </div>
 
 <!-- ZUKAN DETAIL MODAL -->
@@ -797,11 +768,11 @@
   </div>
 </div>
 
-<!-- PARENT SETTINGS MODAL (With Dropdown Model Selector!) -->
+<!-- PARENT AI SETTINGS MODAL (Dropdown Model Selector + AQ./AIza + Worker Support) -->
 <div class="modal-bg" id="parentModal">
   <div class="modal-box">
     <div class="modal-title">
-      <span>⚙️ おとな設定（モード切替・モデル選択）</span>
+      <span>⚙️ おとな設定（アプリ内完結・AI接続）</span>
       <button class="icon-btn" id="pmClose">✕</button>
     </div>
 
@@ -812,37 +783,32 @@
     </div>
 
     <div id="parentBody" class="hidden">
-      <label class="field-label">🔥 動作モード選択</label>
-      <select id="cfgRunMode" class="select-field">
-        <option value="pro_studio">👑 Gemini Pro直結スタジオ（推奨・サブスク内0円・最高画質）</option>
-        <option value="api_direct">🤖 API / Worker 自動モード（API枠が使える場合）</option>
-      </select>
-
       <div class="note-box">
-        <b>💡 サブスク内0円ルール（確認済み）</b><br>
-        ・「👑 Gemini Pro直結スタジオ」は現在ご契約中の <b>Google AI Pro（月額2,900円）</b> を使うため、追加課金は一切0円＆クレカ登録不要です。<br>
-        ・Firebaseは一切使用せず、図鑑はスマホ内だけに保存します。
+        <b>🔥 アプリ内ワンタップ変身の接続設定（Firebase不使用）</b><br>
+        ・<b>おすすめ（家族共有・無料AI救済つき）：</b>同梱 <code>worker.js</code> をCloudflare Workersに設置し①へURLを入力。<br>
+        ・<b>直接接続（自分のiPhone）：</b>②にGemini APIキー（<code>AQ.</code>／<code>AIza</code>両対応）を入力し、③をプルダウンから選んで保存！
       </div>
 
-      <label class="field-label">① Cloudflare Worker URL（APIモード時・任意）</label>
+      <label class="field-label">① Cloudflare Worker URL（推奨・キー非公開＆無料AI救済対応）</label>
       <input type="url" id="cfgWorkerUrl" class="text-field" placeholder="https://hirohenshin-api.〇〇.workers.dev">
 
-      <label class="field-label">② 直接テスト用 Gemini APIキー（APIモード時・任意）</label>
+      <label class="field-label">② 直接接続用 Gemini APIキー（AQ. / AIza 両対応）</label>
       <input type="password" id="cfgDirectKey" class="text-field" placeholder="AQ.〜 または AIzaSy...">
 
       <label class="field-label">③ 画像生成モデル選択（プルダウンから選ぶだけ！）</label>
       <select id="cfgModelSelect" class="select-field">
-        <option value="">自動探索（おすすめ）</option>
+        <option value="">自動探索（全候補を上から順番に試行・おすすめ）</option>
         <option value="gemini-3.1-flash-lite-image">gemini-3.1-flash-lite-image（最新ライト）</option>
         <option value="gemini-3.1-flash-image">gemini-3.1-flash-image（最新フラッシュ）</option>
         <option value="gemini-3.1-flash-image-preview">gemini-3.1-flash-image-preview</option>
         <option value="gemini-3-pro-image">gemini-3-pro-image（高画質Pro）</option>
         <option value="gemini-3-pro-image-preview">gemini-3-pro-image-preview</option>
         <option value="gemini-2.5-flash-image">gemini-2.5-flash-image</option>
+        <option value="gemini-2.5-flash-image-preview">gemini-2.5-flash-image-preview</option>
         <option value="gemini-2.0-flash-exp-image-generation">gemini-2.0-flash-exp-image-generation</option>
       </select>
 
-      <label class="field-label">④ 1日のAPI上限回数（APIモード時）</label>
+      <label class="field-label">④ 1日のAI変身上限回数（連打防止）</label>
       <input type="number" id="cfgDailyLimit" class="text-field" min="1" max="300" value="40">
 
       <label class="field-label">⑤ おとなPIN変更</label>
@@ -850,9 +816,9 @@
 
       <div class="photo-btns" style="margin-top:14px;">
         <button class="big-btn btn-save" id="btnSaveCfg">💾 保存する</button>
-        <button class="big-btn btn-camera" id="btnTestAi">🧪 API接続テスト</button>
+        <button class="big-btn btn-camera" id="btnTestAi">🧪 接続テスト</button>
       </div>
-      <button class="big-btn" style="width:100%;margin-top:8px;background:rgba(255,255,255,0.1);color:#FFF;font-size:12px;" id="btnResetQuota">🔄 今日のカウントをリセット</button>
+      <button class="big-btn" style="width:100%;margin-top:8px;background:rgba(255,255,255,0.1);color:#FFF;font-size:12px;" id="btnResetQuota">🔄 今日のAIカウントをリセット</button>
 
       <div class="diag-box" id="diagBox"></div>
     </div>
@@ -866,7 +832,7 @@
   'use strict';
 
   // ==============================
-  // 1. 24 ULTRA-QUALITY PRESETS (Japanese + Precision Visual Directives for Gemini Pro)
+  // 1. 24 ULTRA-QUALITY PRESETS
   // ==============================
   const PRESETS = [
     // --- TIME MACHINE (6) ---
@@ -874,44 +840,54 @@
       id: 'elder', cat: 'time', emoji: '👴', name: 'おじいちゃん\nおばあちゃん', tag: '78さい超リアル', rarity: '★★★★★', power: 'じいじ力 9800',
       buildPrompt: (g) => {
         const who = g === 'girl'
-          ? '78歳くらいの優しくて自然な日本人のおばあちゃん（自然な白髪・銀髪）'
+          ? 'a warm, deeply realistic 78-year-old Japanese grandmother with natural silver-white hair'
           : g === 'boy'
-            ? '78歳くらいの優しくて自然な日本人のおじいちゃん（自然な白髪・銀髪と短い白ヒゲ）'
-            : '元の写真の人物と同じ性別の、78歳くらいの優しくて自然な日本人のおじいちゃん（男性なら短い白ヒゲあり）またはおばあちゃん';
-        return `添付した写真を編集して、この人物を「${who}」に超リアルに年齢変化させてください。【絶対厳守】元の写真の背景・部屋の明るさ・カメラ角度・目の形・鼻・笑顔の面影をそのまま維持し、誰が見ても「本人がそのまま年を取った姿」に見えるようにすること。髪は1本1本自然な白髪・グレー髪にし、目元の笑いジワ、おでこのシワ、ほうれい線、自然な肌の質感、細いフレームの老眼鏡を違和感なくリアルに合成してください。イラストやスタンプ風は禁止。スマホで撮った本物の実写写真に仕上げること。`;
+            ? 'a warm, deeply realistic 78-year-old Japanese grandfather with natural silver-white hair and a neat short white mustache'
+            : 'a warm, deeply realistic 78-year-old Japanese elderly person matching the exact gender of the input person (grandfather with short white mustache if male, grandmother if female)';
+        return `Photorealistic age-progression edit of this exact smartphone photograph: transform the person into ${who}. CRITICAL LIKENESS LOCK: Keep the EXACT same background room, lighting direction, camera lens angle, eye shape, iris expression, nose bridge, and warm smile so anyone instantly recognizes it is the exact same person decades later. Naturally turn hair silver-white/salt-and-pepper with realistic individual strands, add authentic aged skin texture, realistic forehead lines, crow's feet around eyes, nasolabial folds, slightly thinner lips, and thin natural metal-frame glasses. Genuine candid photograph shot on iPhone, ZERO cartoon or sticker look.`;
       }
     },
     {
       id: 'baby', cat: 'time', emoji: '👶', name: 'あかちゃん', tag: '1さい超若返り', rarity: '★★★★★', power: 'もちもち 9999',
       buildPrompt: () =>
-        '添付した写真を編集して、この人物を「1歳のかわいい日本人の赤ちゃん」に超リアルに若返らせてください。【絶対厳守】元の写真の背景・光・本人そっくりの目の形や笑顔の面影は残しつつ、もちもちのほっぺ、小さい鼻、すべすべの赤ちゃんの肌、ふわふわの髪、淡い色のベビー服に違和感なく実写加工してください。イラストではなく本物の実写写真に仕上げること。'
+        'Photorealistic de-aging edit of this exact photograph: transform the person into an adorable 1-year-old Japanese baby! Keep the exact same background, lighting, recognizable sparkling eyes, eyebrow shape, and smile vibe, while realistically converting facial proportions to soft chubby baby cheeks, tiny button nose, smooth porcelain baby skin, fluffy baby hair, and cozy pastel baby knitwear. Authentic candid smartphone photograph.'
     },
     {
       id: 'kid5', cat: 'time', emoji: '🧒', name: '5さいこども', tag: 'パパママ若返り', rarity: '★★★★☆', power: 'げんき 8500',
       buildPrompt: (g) => {
-        const who = g === 'girl' ? '元気な5歳の女の子' : g === 'boy' ? '元気な5歳の男の子' : '元の人物と同じ性別の元気な5歳の子ども';
-        return `添付した写真を編集して、この人物を「${who}」に超リアルに若返らせてください。背景・光・本人そっくりの目元や笑顔の面影を完全に残しつつ、自然な子どもの輪郭とすべすべの肌に実写加工してください。`;
+        const who = g === 'girl' ? 'a cheerful 5-year-old Japanese girl' : g === 'boy' ? 'a cheerful 5-year-old Japanese boy' : 'a cheerful 5-year-old Japanese child matching the person\'s gender';
+        return `Photorealistic de-aging edit of this exact photograph: realistically transform the person into ${who}. Keep the exact background, lighting, unmistakable eyes, smile, and hairstyle essence while giving natural smooth childlike skin and 5-year-old facial proportions. Authentic candid smartphone photo.`;
       }
     },
     {
       id: 'adult', cat: 'time', emoji: '🧑‍💼', name: '25さいおとな', tag: '未来のかっこいい姿', rarity: '★★★★★', power: 'みらい力 9200',
       buildPrompt: (g) => {
-        const who = g === 'girl' ? '25歳くらいの洗練されて美しい大人の女性' : g === 'boy' ? '25歳くらいのかっこよく自信に満ちた大人の男性' : '元の人物と同じ性別の25歳くらいのかっこいい大人';
-        return `添付した写真を編集して、この人物がそのまま成長した「${who}」に超リアルに加工してください。元の写真の目・眉・鼻・笑顔の面影とカメラ角度・光をそのまま残しつつ、自然な大人の骨格・肌質・現代的な髪型に成長させた実写ポートレート写真に仕上げること。`;
+        const who = g === 'girl'
+          ? 'a confident, stylish 25-year-old Japanese young woman'
+          : g === 'boy'
+            ? 'a handsome, confident 25-year-old Japanese young man'
+            : 'a stylish, confident 25-year-old Japanese young adult matching the person\'s gender';
+        return `Photorealistic age-progression edit of this exact photograph: naturally grow the person into ${who}. Keep the exact camera angle, lighting, recognizable eye shape, nose, expression, and background while refining jawline, mature adult facial structure, realistic skin pores, and sharp modern hairstyle. Candid DSLR portrait quality.`;
       }
     },
     {
       id: 'middle', cat: 'time', emoji: '🕶️', name: '45さいダンディ\nエレガント', tag: 'しぶい大人の魅力', rarity: '★★★★☆', power: 'カリスマ 9400',
       buildPrompt: (g) => {
-        const who = g === 'girl' ? '45歳くらいの気品あふれるエレガントな女性' : g === 'boy' ? '45歳くらいの渋くてダンディな大人の男性（濃紺ジャケット）' : '元の人物と同じ性別の45歳くらいの渋く魅力的な大人';
-        return `添付した写真を編集して、この人物を「${who}」に超リアルに年齢変化させてください。本人の目元や面影を100%残し、自然な笑いジワと落ち着いた肌質・高級感ある服装の実写ポートレートに仕上げること。`;
+        const who = g === 'girl'
+          ? 'a graceful, charismatic 45-year-old Japanese woman in refined tailored attire'
+          : g === 'boy'
+            ? 'a charismatic, dandy 45-year-old Japanese man with subtle maturity lines and sharp navy tailored jacket'
+            : 'a charismatic 45-year-old Japanese executive matching the person\'s gender in refined navy-and-gold accented attire';
+        return `Photorealistic age-progression edit of this exact photograph: transform the person into ${who}, preserving their unmistakable eye shape, smile, and likeness with subtle realistic laugh lines and mature skin texture. Cinematic natural-light portrait.`;
       }
     },
     {
       id: 'sage100', cat: 'time', emoji: '🧙‍♂️', name: '100さい伝説の\n仙人・長老', tag: 'ひげ＆オーラ全開', rarity: '★★★★★', power: 'でんせつ 99999',
       buildPrompt: (g) => {
-        const who = g === 'girl' ? '100歳の伝説の大賢者おばあちゃん（長く輝く銀髪）' : '100歳の伝説の仙人おじいちゃん（立派な長い白ヒゲと銀眉）';
-        return `添付した写真の人物の面影と目元をそのまま残しつつ、「${who}」に超リアル実写映画レベルで変身させてください。濃紺と金の豪華な刺繍ローブを着て、ほのかな金色の光の霧に包まれた実写ファンタジー映画のワンシーンに仕上げること。`;
+        const who = g === 'girl'
+          ? 'a mystical, radiant 100-year-old grand sage grandmother with long flowing silver hair and wise sparkling eyes'
+          : 'a mystical, radiant 100-year-old grand martial-arts sage grandfather with majestic long white beard, silver eyebrows, and wise twinkling eyes';
+        return `Photorealistic fantasy portrait edit of this exact photograph: age the person into ${who} wearing embroidered deep-navy and gold robes surrounded by soft golden mist, keeping their recognizable facial bone structure and joyful eye expression. Live-action epic movie quality.`;
       }
     },
 
@@ -919,95 +895,99 @@
     {
       id: 'jet_mecha', cat: 'mecha', emoji: '✈️', name: 'せんとうき\nロボ変形', tag: '自分が戦闘機ロボ！', rarity: '★★★★★', power: 'マッハ5.0',
       buildPrompt: () =>
-        '添付した写真の人物の髪型・表情・服の色から着想を得て、その人物自身が変形した「超リアルな最新鋭・変形戦闘機メカロボット」に変身させてください！濃紺×ゴールドの金属装甲、鋭い可変翼、青白く輝くジェット噴射炎、青空と入道雲をマッハで突き抜けるハリウッド実写映画レベルの超精細CGIビジュアルに仕上げること（文字なし）。'
+        'Epic live-action sci-fi VFX transformation of the person in this photograph into a hyper-detailed transforming supersonic fighter jet mecha robot! Inspired directly by their hair silhouette, facial expression, and clothing colors: sleek metallic navy-blue and gold aerospace titanium armor, swept delta fighter wings, glowing cyan plasma thrusters, roaring above dramatic sunlit clouds. Photorealistic Hollywood blockbuster CGI movie still, ultra-crisp metal reflections.'
     },
     {
       id: 'jet_pilot', cat: 'mecha', emoji: '🧑‍✈️', name: 'せんとうき\nパイロット', tag: '実写コックピット', rarity: '★★★★★', power: 'エース級 9800',
       buildPrompt: () =>
-        '添付した写真の人物の顔を100%そのまま活かして、「超音速戦闘機のコックピットに乗るエースパイロット」に実写映画レベルで変身させてください！濃紺×ゴールドのパイロットヘルメット（バイザーは上げて顔がハッキリ見える状態）とフライトスーツを着用し、ガラスのキャノピーに緑のHUD計器と雲海が映り込むIMAX実写映画のワンシーンに仕上げること。'
+        'Photorealistic live-action movie edit placing the EXACT recognizable person from this photograph inside the cockpit of a real supersonic fighter jet soaring above brilliant white clouds! They wear a high-tech navy-and-gold flight helmet with the tinted visor raised so their exact face and excited smile are 100% clearly visible, authentic flight suit, cockpit HUD glowing green reflections on the glass canopy. Shot on IMAX cinema camera.'
     },
     {
       id: 'spaceship', cat: 'mecha', emoji: '🚀', name: 'うちゅう\nせんかん', tag: '無敵レーザー戦艦', rarity: '★★★★★', power: 'ぎんが級 9900',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、「無敵レーザー兵器を備えた濃紺×ゴールド×虹色エネルギー翼の宇宙戦艦と融合した最強司令官」に変身させてください！輝く銀河星雲の中を疾走する超迫力SF映画クオリティに仕上げること（文字なし）。'
+        'Epic cinematic sci-fi movie portrait transforming the exact person in this photograph into the heroic commander fused with an invincible navy-and-gold cosmic laser battleship flying through a dazzling star nebula! Preserve their exact recognizable face clearly in the center bridge hologram, radiant cyan and gold energy wings behind them. Hyper-detailed photorealistic VFX.'
     },
     {
       id: 'heavy_robo', cat: 'mecha', emoji: '🚜', name: 'じゅうき\n合体ロボ', tag: '建設ヒーローメカ', rarity: '★★★★☆', power: 'パワー 9600',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、「油圧ショベルとクレーンが合体した濃紺×ゴールドの最強重機ヒーローロボットの操縦者（装甲スーツ着用・バイザーオープンで顔がハッキリ見える）」に超リアル映画CGIレベルで変身させてください！'
+        'Epic live-action sci-fi movie transformation of the exact person into a heroic heavy construction mecha pilot wearing massive metallic gold and deep-navy hydraulic excavator-and-crane exosuit armor! Their exact cheerful face is clearly visible inside an open glowing helmet visor, dramatic sunlit sky backdrop. Photorealistic Hollywood CGI.'
     },
     {
       id: 'cyborg', cat: 'mecha', emoji: '🤖', name: 'みらい\nサイボーグ', tag: 'SF映画クオリティ', rarity: '★★★★☆', power: 'AI頭脳 9300',
       buildPrompt: () =>
-        '添付した写真の人物の顔と表情をそのまま残しつつ、首元から肩にかけて白・濃紺・ゴールドの美しい未来メタリック装甲と青く光るホログラムアイピースが融合した「優しい未来サイボーグヒーロー」に実写映画クオリティで加工してください。'
+        'Photorealistic sci-fi blockbuster edit transforming the exact person into a friendly futuristic high-tech cyborg hero with sleek pearlescent white, deep-navy, and gold metallic panels seamlessly integrated around their collar and shoulders, subtle glowing cyan holographic eyepiece, keeping their exact natural human face and smile completely recognizable.'
     },
 
     // --- HEROES & DREAM JOBS (7) ---
     {
       id: 'hero', cat: 'hero', emoji: '⚡', name: 'でんげき\nヒーロー', tag: '実写ヒーロー映画', rarity: '★★★★★', power: 'らいじん 9900',
       buildPrompt: () =>
-        '添付した写真の人物の顔を100%そのまま活かして、「世界を守る電撃スーパーヒーロー」に実写ハリウッド映画レベルで変身させてください！胸に光る金の「H」エンブレムが入った濃紺×ゴールドのハイテクヒーロースーツを着用し、全身に青と金の稲妻オーラをまとって夕焼けの都会の上空に立つ超リアル実写映画スチールに仕上げること。'
+        'Live-action Hollywood superhero movie still transforming the exact person in this photograph into a lightning-powered hero! Keep their exact recognizable face and confident smile, wearing a sleek textured metallic navy-blue and gold armored hero suit with a glowing golden H emblem on the chest, crackling blue-and-gold electricity arcs around them against a dramatic sunset skyline. Ultra-realistic film photography.'
     },
     {
       id: 'royal', cat: 'hero', emoji: '👑', name: 'おうさま\nおひめさま', tag: 'おうごんの宮殿', rarity: '★★★★☆', power: 'ロイヤル 9100',
       buildPrompt: (g) => {
-        const role = g === 'girl' ? '宝石が輝く金のティアラと豪華な濃紺×ゴールドのドレスを着たお姫様' : g === 'boy' ? '宝石の王冠と濃紺ベルベットの金刺繍マントを羽織った王様・王子様' : '元の人物の性別に合わせた豪華な王冠と衣装の王子様またはお姫様';
-        return `添付した写真の人物の顔をそのまま活かして、光差し込む宮殿の中に立つ「${role}」に超リアル実写映画ポートレートで変身させてください。`;
+        const role = g === 'girl'
+          ? 'a radiant royal princess wearing an intricately jeweled gold tiara and shimmering navy-and-gold royal gown'
+          : g === 'boy'
+            ? 'a noble royal king/prince wearing an intricately jeweled gold crown and deep-navy velvet royal cape with gold embroidery'
+            : 'a noble royal prince or princess matching the person\'s gender, wearing a finely crafted gold crown and majestic royal attire';
+        return `Photorealistic live-action movie portrait transforming the exact person in this photograph into ${role} inside a grand sunlit castle hall. Preserve their exact recognizable face, eyes, and bright smile.`;
       }
     },
     {
       id: 'ninja', cat: 'hero', emoji: '🥷', name: '実写にんじゃ', tag: '月夜のアクション', rarity: '★★★★☆', power: 'しんそく 9400',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして（覆面は外して顔がはっきり見える状態）、月夜の日本の城の屋根の上で青く光るエネルギー手裏剣を構える「超かっこいい実写アクション映画の忍者」に変身させてください！桜吹雪が舞う濃紺×ゴールドの忍び装束、映画撮影クオリティ。'
+        'Live-action Japanese action movie still transforming the exact person into a cool agile ninja standing on a moonlit samurai castle rooftop with glowing cyan energy shuriken and drifting cherry blossom petals! Face completely uncovered and unmistakably recognizable, wearing detailed navy-and-gold shinobi armor. Cinematic film lighting.'
     },
     {
       id: 'wizard', cat: 'hero', emoji: '🧙', name: 'まほうつかい', tag: '大作ファンタジー', rarity: '★★★★☆', power: 'まりょく 9500',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、星が刺繍された濃紺×ゴールドのマントととんがり帽子をかぶり、両手から金色の星と光の魔法陣を放つ「大作実写ファンタジー映画の伝説の魔法使い」に変身させてください！'
+        'Photorealistic fantasy movie portrait transforming the exact person into a legendary wizard wearing a richly embroidered deep-navy starry cloak and pointed wizard hat, conjuring swirling golden starlight runes between their hands in a magical sunlit ancient hall. Exact face and smile preserved.'
     },
     {
       id: 'soccer', cat: 'hero', emoji: '⚽', name: 'プロ選手', tag: '満員スタジアム！', rarity: '★★★★☆', power: 'エース 9200',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、夜の満員サッカースタジアムのピッチで金の紙吹雪を浴びて微笑む「濃紺×ゴールドの代表ユニフォームを着たスーパースタープロ選手」に超リアルスポーツ報道写真レベルで変身させてください！'
+        'Ultra-realistic sports broadcast photograph of the exact person from this photo as a superstar pro soccer champion standing on a packed stadium pitch under brilliant night floodlights with golden confetti falling! Wearing a sharp navy-and-gold national team uniform, exact recognizable face and joyful victory smile.'
     },
     {
       id: 'firefighter', cat: 'hero', emoji: '🚒', name: 'しょうぼう士\nレスキュー', tag: 'みんなのヒーロー', rarity: '★★★★☆', power: 'ゆうき 9300',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、夕日に照らされたピカピカの消防車の前で凛々しく立つ「濃紺×ゴールドの本格レスキュー消防服＆ヘルメット着用（顔がハッキリ見える）の消防士ヒーロー」に超リアル実写写真で変身させてください！'
+        'Ultra-realistic documentary hero portrait of the exact person from this photo as a brave rescue firefighter wearing authentic high-visibility navy-and-gold fire gear and helmet (face completely clear and recognizable), standing proudly in front of a shiny red fire engine in golden sunset light.'
     },
     {
       id: 'astronaut', cat: 'hero', emoji: '👨‍🚀', name: 'うちゅう\nひこうし', tag: '地球をバックに！', rarity: '★★★★★', power: 'コスモ 9700',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、青く輝く地球を背後に宇宙空間を漂う「本格宇宙服（透明バイザー越しに本人の笑顔がハッキリ見える・胸に金のHIROワッペン）の宇宙飛行士」にNASA実写IMAX写真レベルで変身させてください！'
+        'Ultra-realistic NASA-style IMAX photograph of the exact person from this photo as an astronaut floating in space with the glowing blue Earth curving behind them! Exact recognizable face and thrilled smile clearly visible through a crystal-clear astronaut helmet visor, crisp white space suit with gold HIRO mission patch.'
     },
 
     // --- ANIMALS & ANIME (6) ---
     {
       id: 'anime', cat: 'animal', emoji: '✨', name: '劇場版アニメ', tag: '映画の主人公！', rarity: '★★★★★', power: 'しゅやく 9800',
       buildPrompt: () =>
-        '添付した写真の人物の髪型・目の表情・服の雰囲気をそのまま再現して、「日本の劇場版アニメ映画の主人公」として最高峰の作画クオリティで描き直してください！風になびく髪、キラキラ輝く瞳、夏の青い空と入道雲を背景にした映画ポスター級の仕上がり（文字なし）。'
+        'Theatrical Japanese anime feature-film redraw of the exact person in this photograph! Preserve their exact hairstyle, facial proportions, eye expression, and outfit vibe, rendered in breathtaking Makoto Shinkai / top studio theatrical anime lighting with sparkling expressive eyes, wind-swept hair, and towering sunlit summer clouds.'
     },
     {
       id: 'lion', cat: 'animal', emoji: '🦁', name: 'ライオン王', tag: '映画3Dモフモフ', rarity: '★★★★☆', power: 'ひゃくじゅう 9500',
       buildPrompt: () =>
-        '添付した写真の人物の目元の表情・笑顔・髪型や服の雰囲気をそっくり反映した、「ハリウッド3Dアニメ映画（ピクサー級）の超モフモフでかっこいいライオンのヒーローキャラクター」に変身させてください！夕日のサバンナ背景、毛並み1本1本まで超精細に。'
+        'Theatrical Pixar/Disney 3D CGI animated movie portrait transforming the person in this photograph into a heroic, ultra-fluffy anthropomorphic lion character! Their exact cheerful eye expression, smile, and hairstyle shape translated into a magnificent golden mane, hyper-detailed fur physics in warm savanna sunset light.'
     },
     {
       id: 'dog_cat', cat: 'animal', emoji: '🐶', name: 'もふもふ\n犬・ねこ', tag: '超かわいい3D映画', rarity: '★★★★☆', power: 'いやし 9000',
       buildPrompt: (g) => {
-        const pet = g === 'girl' ? '超もふもふで最高にかわいい子猫キャラクター' : '超もふもふで元気いっぱいの子犬キャラクター';
-        return `添付した写真の人物の瞳の輝き・笑顔・服のカラーをそっくり反映した、「ハリウッド3Dアニメ映画級の${pet}」に変身させてください！毛並みと光が本物のように美しい仕上がり。`;
+        const pet = g === 'girl' ? 'an ultra-fluffy adorable kitten hero' : 'an ultra-fluffy energetic golden puppy hero';
+        return `Theatrical 3D CGI animated movie character transforming the person in this photograph into ${pet}, faithfully reflecting their exact sparkling eye expression, joyful smile, and clothing colors with hyper-detailed soft fur lighting.`;
       }
     },
     {
       id: 'dino', cat: 'animal', emoji: '🦖', name: 'きょうりゅう', tag: 'ティラノ王！', rarity: '★★★★★', power: 'じゅら紀 9700',
       buildPrompt: () =>
-        '添付した写真の人物の表情と服の雰囲気を反映して、濃紺×ゴールドの探検アーマーをまとった「映画CG級の超かっこよくて優しいティラノサウルスヒーロー」に変身させてください！光が差し込む太古のジャングル背景。'
+        'Blockbuster 3D CGI movie portrait transforming the person in this photograph into an awesome, friendly heroic T-Rex dinosaur character reflecting their happy facial expression and wearing cool navy-and-gold explorer gear inspired by their clothes, in a sunlit misty prehistoric jungle.'
     },
     {
       id: 'dragon', cat: 'animal', emoji: '🐉', name: '伝説ドラゴン', tag: 'おうごんの翼！', rarity: '★★★★★', power: '神話級 9999',
       buildPrompt: () =>
-        '添付した写真の人物の顔をそのまま活かして、背中に光り輝く黄金と濃紺の龍の翼を広げ、伝説の黄金ドラゴンと共にオーロラの空を舞う「大作ファンタジー映画のドラゴンヒーロー」に超リアルCGIレベルで変身させてください！'
+        'Epic fantasy blockbuster CGI portrait transforming the person in this photograph into a magnificent friendly golden-and-navy celestial dragon hero (or dragon rider fused with luminous dragon wings) capturing their exact joyful eyes and spirit, soaring through aurora skies.'
     },
     {
       id: 'random', cat: 'all', emoji: '🎲', name: 'ランダム\nへんしん', tag: 'おまかせガチャ！', rarity: '★★★★★', power: '？？？',
@@ -1015,16 +995,20 @@
     }
   ];
 
+  // Prioritized image models (Latest 3.1 / 3 / 2.5 / 2.0)
   const DEFAULT_MODELS = [
     'gemini-3.1-flash-lite-image',
     'gemini-3.1-flash-image',
+    'gemini-3.1-flash-image-preview',
     'gemini-3-pro-image',
+    'gemini-3-pro-image-preview',
     'gemini-2.5-flash-image',
+    'gemini-2.5-flash-image-preview',
     'gemini-2.0-flash-exp-image-generation'
   ];
 
   // ==============================
-  // 2. STATE & CONFIG
+  // 2. STATE & CONFIG (Auto-migrates saved API key/Worker from v1-v4)
   // ==============================
   const state = {
     sourceDataUrl: null,
@@ -1033,10 +1017,9 @@
     splitResultUrl: null,
     viewMode: 'card',
     compareOn: false,
-    lastTitle: 'リアルへんしん',
+    lastTitle: '',
     lastRarity: '★★★★★',
     lastPower: 'MAX 9999',
-    lastGeneratedPrompt: '',
     selectedPresetId: 'elder',
     selectedCat: 'all',
     gender: 'auto',
@@ -1044,7 +1027,6 @@
     soundOn: true,
     busy: false,
     cfg: {
-      runMode: 'pro_studio',  // 'pro_studio' (default 0 yen!) | 'api_direct'
       workerUrl: '',
       directKey: '',
       model: '',
@@ -1055,21 +1037,28 @@
 
   function loadConfig() {
     try {
-      const raw = localStorage.getItem('hirohenshin_cfg_v4')
+      const raw = localStorage.getItem('hirohenshin_cfg_v41')
+        || localStorage.getItem('hirohenshin_cfg_v4')
         || localStorage.getItem('hirohenshin_cfg_v3')
-        || localStorage.getItem('hirohenshin_cfg_v2');
+        || localStorage.getItem('hirohenshin_cfg_v2')
+        || localStorage.getItem('hirohenshin_cfg_v1');
       if (raw) {
-        const parsed = JSON.parse(raw);
-        // Preserve existing API keys/settings, but default runMode to pro_studio if upgrading from v3
-        Object.assign(state.cfg, parsed);
-        if (!parsed.runMode) state.cfg.runMode = 'pro_studio';
+        const p = JSON.parse(raw);
+        if (p.workerUrl !== undefined) state.cfg.workerUrl = p.workerUrl;
+        if (p.directKey !== undefined) state.cfg.directKey = p.directKey;
+        if (p.model !== undefined) state.cfg.model = p.model;
+        if (p.dailyLimit !== undefined) state.cfg.dailyLimit = p.dailyLimit;
+        if (p.pin !== undefined) state.cfg.pin = p.pin;
       }
     } catch (e) {}
-    refreshModeUI();
+    refreshAiStatusUI();
   }
   function saveConfig() {
-    localStorage.setItem('hirohenshin_cfg_v4', JSON.stringify(state.cfg));
-    refreshModeUI();
+    localStorage.setItem('hirohenshin_cfg_v41', JSON.stringify(state.cfg));
+    refreshAiStatusUI();
+  }
+  function hasAiConfigured() {
+    return Boolean((state.cfg.workerUrl && state.cfg.workerUrl.trim()) || (state.cfg.directKey && state.cfg.directKey.trim()));
   }
   function getTodayKey() {
     const d = new Date();
@@ -1077,43 +1066,41 @@
   }
   function getTodayCount() {
     try {
-      const obj = JSON.parse(localStorage.getItem('hirohenshin_quota_v4') || '{}');
+      const obj = JSON.parse(localStorage.getItem('hirohenshin_quota_v41') || '{}');
       return obj.date === getTodayKey() ? (obj.count || 0) : 0;
     } catch (e) { return 0; }
   }
   function incTodayCount() {
-    localStorage.setItem('hirohenshin_quota_v4', JSON.stringify({ date: getTodayKey(), count: getTodayCount() + 1 }));
-    refreshModeUI();
+    localStorage.setItem('hirohenshin_quota_v41', JSON.stringify({ date: getTodayKey(), count: getTodayCount() + 1 }));
+    refreshAiStatusUI();
   }
   function resetTodayCount() {
-    localStorage.setItem('hirohenshin_quota_v4', JSON.stringify({ date: getTodayKey(), count: 0 }));
-    refreshModeUI();
+    localStorage.setItem('hirohenshin_quota_v41', JSON.stringify({ date: getTodayKey(), count: 0 }));
+    refreshAiStatusUI();
   }
 
-  function refreshModeUI() {
-    const isPro = state.cfg.runMode !== 'api_direct';
-    const pill = document.getElementById('engineStatusPill');
-    const hint = document.getElementById('modeHintLabel');
-    const importBar = document.getElementById('studioImportBar');
-    const btnMob = document.getElementById('btnTransformMobile');
-    const btnDesk = document.getElementById('btnTransformDesktop');
+  function refreshAiStatusUI() {
+    const ok = hasAiConfigured();
+    const pill = document.getElementById('aiStatusPill');
+    const bannerWrap = document.getElementById('setupBannerWrap');
+    const btnParent = document.getElementById('btnParent');
+    const qLabel = document.getElementById('aiQuotaLabel');
 
-    if (isPro) {
-      pill.textContent = '👑 Pro直結（追加0円）';
-      pill.classList.remove('api');
-      hint.textContent = 'サブスク内0円・最高画質';
-      importBar.classList.remove('hidden');
-      btnMob.textContent = '👑 最強プロンプト作成 ＆ Gemini起動！';
-      btnDesk.textContent = '👑 最強プロンプト作成 ＆ Gemini起動！';
-    } else {
-      const hasApi = Boolean(state.cfg.workerUrl.trim() || state.cfg.directKey.trim());
-      pill.textContent = hasApi ? '🤖 API自動モード' : '⚠️ API未設定';
-      pill.classList.toggle('api', hasApi);
+    if (ok) {
+      const via = state.cfg.workerUrl.trim() ? 'Worker接続済' : 'API接続済';
+      pill.textContent = `🤖 ${via}`;
+      pill.classList.remove('off');
+      bannerWrap.classList.add('hidden');
+      btnParent.classList.remove('warn');
       const rem = Math.max(0, state.cfg.dailyLimit - getTodayCount());
-      hint.textContent = hasApi ? `APIのこり ${rem}/${state.cfg.dailyLimit}回` : '⚙️ 設定からAPI入力';
-      importBar.classList.add('hidden');
-      btnMob.textContent = '✨ リアルAI へんしん スタート！ ✨';
-      btnDesk.textContent = '✨ リアルAI へんしん スタート！ ✨';
+      const modTag = state.cfg.model ? state.cfg.model.replace('gemini-', 'G') : '自動選択';
+      qLabel.textContent = `${modTag} / のこり${rem}回`;
+    } else {
+      pill.textContent = '⚠️ AI未接続';
+      pill.classList.add('off');
+      bannerWrap.classList.remove('hidden');
+      btnParent.classList.add('warn');
+      qLabel.textContent = '⚙️ AI設定から接続';
     }
   }
 
@@ -1138,9 +1125,9 @@
         o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.08);
       } else if (type === 'charge') {
         const o = audioCtx.createOscillator(), g = audioCtx.createGain();
-        o.type = 'triangle'; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(1020, now + 0.42);
-        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.46);
-        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.48);
+        o.type = 'triangle'; o.frequency.setValueAtTime(190, now); o.frequency.exponentialRampToValueAtTime(1020, now + 0.45);
+        g.gain.setValueAtTime(0.13, now); g.gain.exponentialRampToValueAtTime(0.001, now + 0.48);
+        o.connect(g); g.connect(audioCtx.destination); o.start(now); o.stop(now + 0.5);
       } else if (type === 'fanfare') {
         [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((freq, i) => {
           const o = audioCtx.createOscillator(), g = audioCtx.createGain();
@@ -1210,19 +1197,6 @@
   }
   function escapeHtml(s) {
     return String(s).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-  }
-  async function copyText(text) {
-    try {
-      await navigator.clipboard.writeText(text);
-      return true;
-    } catch (e) {
-      try {
-        const ta = document.getElementById('glPromptBox');
-        ta.focus(); ta.select();
-        document.execCommand('copy');
-        return true;
-      } catch (e2) { return false; }
-    }
   }
 
   function getDisplayTitle(p) {
@@ -1299,7 +1273,7 @@
     currentModalCard = card;
     document.getElementById('zmTitle').textContent = card.title;
     document.getElementById('zmImg').src = card.imageUrl;
-    document.getElementById('zmInfo').innerHTML = `レア度：<b>${card.rarity}</b> ／ 👑 リアルAIスーパー変身<br>ひづけ：${card.dateStr}`;
+    document.getElementById('zmInfo').innerHTML = `レア度：<b>${card.rarity}</b> ／ 🤖 リアルAIスーパー変身<br>ひづけ：${card.dateStr}`;
     document.getElementById('zukanModal').classList.add('show');
   }
 
@@ -1329,32 +1303,22 @@
     });
   }
 
-  function readFileAsNormalizedDataUrl(file) {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = async (ev) => {
-        try {
-          const img = await loadImage(ev.target.result);
-          const c = document.createElement('canvas');
-          c.width = 900; c.height = 1200;
-          drawCover(c.getContext('2d'), img, 0, 0, 900, 1200);
-          resolve(c.toDataURL('image/jpeg', 0.93));
-        } catch (err) { reject(err); }
-      };
-      reader.onerror = reject;
-      reader.readAsDataURL(file);
-    });
-  }
-
-  async function handleSourceFile(file) {
+  function handleFileInput(file) {
     if (!file) return;
-    try {
-      const dataUrl = await readFileAsNormalizedDataUrl(file);
-      setSourcePhoto(dataUrl);
-      showToast('しゃしん OK！テーマを選んで下のボタンを押してね');
-    } catch (e) {
-      showToast('写真の読み込みに失敗しました');
-    }
+    const reader = new FileReader();
+    reader.onload = async (ev) => {
+      try {
+        const img = await loadImage(ev.target.result);
+        const c = document.createElement('canvas');
+        c.width = 900; c.height = 1200;
+        drawCover(c.getContext('2d'), img, 0, 0, 900, 1200);
+        setSourcePhoto(c.toDataURL('image/jpeg', 0.92));
+        showToast('しゃしん OK！下の「リアルAI へんしん」を押してね');
+      } catch (e) {
+        showToast('写真の読み込みに失敗しました');
+      }
+    };
+    reader.readAsDataURL(file);
   }
 
   function setSourcePhoto(dataUrl) {
@@ -1385,7 +1349,6 @@
 
     drawCover(ctx, img, 0, 0, W, H);
 
-    // Metallic Gold Double Frame
     const borderGrad = ctx.createLinearGradient(0, 0, W, H);
     borderGrad.addColorStop(0, '#FFF3B0');
     borderGrad.addColorStop(0.5, '#D4AF37');
@@ -1395,7 +1358,6 @@
     ctx.strokeStyle = '#0A1628'; ctx.lineWidth = 6;
     ctx.strokeRect(25, 25, W - 50, H - 50);
 
-    // Top-left HIRO Badge (dynamic width, zero overflow)
     ctx.font = '900 28px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     const badgeText = 'H  HIROへんしん';
     const tw = ctx.measureText(badgeText).width;
@@ -1408,7 +1370,6 @@
     ctx.textBaseline = 'middle'; ctx.textAlign = 'left';
     ctx.fillText(badgeText, 40 + padX, 71);
 
-    // Top-right Power Pill
     ctx.font = '900 22px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
     const pwText = `⚡ ${powerLabel}`;
     const ptw = ctx.measureText(pwText).width;
@@ -1419,7 +1380,6 @@
     ctx.fillStyle = '#00E5FF'; ctx.textAlign = 'center';
     ctx.fillText(pwText, W - 40 - pbw / 2, 70);
 
-    // Bottom Plate
     const plateH = 152;
     const grad = ctx.createLinearGradient(0, H - plateH - 22, W, H - 22);
     grad.addColorStop(0, 'rgba(7, 17, 34, 0.95)');
@@ -1441,7 +1401,7 @@
 
     ctx.fillStyle = '#00E5FF';
     ctx.font = '800 26px -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif';
-    ctx.fillText(`${rarity}   👑 リアルAIスーパー変身`, W / 2, H - 58);
+    ctx.fillText(`${rarity}   🤖 リアルAIスーパー変身`, W / 2, H - 58);
 
     return c.toDataURL('image/png');
   }
@@ -1487,7 +1447,7 @@
 
   function getActiveExportUrl() {
     if (state.viewMode === 'raw') return state.rawResultUrl;
-    if (state.viewMode === 'split') return state.splitResultUrl || state.cardResultUrl;
+    if (state.viewMode === 'split') return state.splitResultUrl;
     return state.cardResultUrl;
   }
 
@@ -1497,15 +1457,11 @@
     const imgBefore = document.getElementById('imgBefore');
     const compareLayer = document.getElementById('compareLayer');
 
-    document.getElementById('stagePlaceholder').classList.add('hidden');
-    imgAfter.classList.remove('hidden');
-
-    if (state.compareOn && state.sourceDataUrl) {
+    if (state.compareOn) {
       imgAfter.src = state.rawResultUrl;
       imgBefore.src = state.sourceDataUrl;
       compareLayer.classList.remove('hidden');
     } else {
-      state.compareOn = false;
       compareLayer.classList.add('hidden');
       imgAfter.src = getActiveExportUrl();
     }
@@ -1516,16 +1472,189 @@
     document.getElementById('btnToggleCompare').classList.toggle('active', state.compareOn);
   }
 
-  async function finalizeResultImage(rawUrl, title, rarity, powerLabel, noteText) {
-    document.getElementById('magicText').textContent = 'HIROカードを仕上げ中…';
-    document.getElementById('magicSub').textContent = 'ゴールド枠・前後2枚比較・指比較を作成中！';
-    document.getElementById('magicOverlay').classList.add('show');
+  // ==============================
+  // 7. IN-APP REAL AI ENGINE (AQ. / AIza / Worker Full Support)
+  // ==============================
+  function buildEndpointsForKey(apiKey, model) {
+    const encModel = encodeURIComponent(model);
+    const encKey = encodeURIComponent(apiKey);
+    const isAQ = apiKey.startsWith('AQ.');
+    const list = [
+      {
+        label: 'header',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encModel}:generateContent`,
+        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey }
+      },
+      {
+        label: 'query',
+        url: `https://generativelanguage.googleapis.com/v1beta/models/${encModel}:generateContent?key=${encKey}`,
+        headers: { 'Content-Type': 'application/json' }
+      }
+    ];
+    if (isAQ) {
+      list.push({
+        label: 'express',
+        url: `https://aiplatform.googleapis.com/v1/publishers/google/models/${encModel}:generateContent?key=${encKey}`,
+        headers: { 'Content-Type': 'application/json' }
+      });
+    }
+    return list;
+  }
+
+  async function callDirectGeminiImage(apiKey, promptText, base64Data) {
+    // If user selected a specific model in dropdown, try that first; if empty ("自動探索"), try all prioritized models
+    const models = state.cfg.model && state.cfg.model.trim()
+      ? [state.cfg.model.trim()]
+      : [...DEFAULT_MODELS];
+
+    const payload = JSON.stringify({
+      contents: [{
+        role: 'user',
+        parts: [
+          { text: promptText },
+          { inlineData: { mimeType: 'image/jpeg', data: base64Data } }
+        ]
+      }],
+      generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+    });
+
+    const errors = [];
+    for (const model of models) {
+      const endpoints = buildEndpointsForKey(apiKey, model);
+      for (const ep of endpoints) {
+        try {
+          const resp = await fetch(ep.url, { method: 'POST', headers: ep.headers, body: payload });
+          const data = await resp.json();
+          const cand = data?.candidates?.[0];
+          const parts = cand?.content?.parts || [];
+          const imgPart = parts.find(p => p.inlineData && p.inlineData.data);
+          if (imgPart) {
+            return {
+              imageBase64: imgPart.inlineData.data,
+              mimeType: imgPart.inlineData.mimeType || 'image/png',
+              model,
+              mode: 'direct'
+            };
+          }
+          const reason = data?.error?.message || cand?.finishReason || '画像が返りませんでした';
+          errors.push(`${model}[${ep.label}]: ${reason}`);
+          // Skip redundant query retry on same host when error is model-level 404/429
+          if ((resp.status === 404 || resp.status === 429) && ep.label === 'header') {
+            break;
+          }
+          if (resp.status === 400 && /API key not valid/i.test(reason)) {
+            throw new Error(reason);
+          }
+        } catch (e) {
+          errors.push(`${model}[${ep.label}]: ${e.message}`);
+          if (/API key not valid/i.test(e.message)) break;
+        }
+      }
+    }
+    throw new Error(errors.slice(0, 3).join(' / '));
+  }
+
+  let progressTimer = null;
+  function startLoadingProgress(title) {
+    const overlay = document.getElementById('magicOverlay');
+    const bar = document.getElementById('magicBar');
+    document.getElementById('magicText').textContent = `「${title}」に リアルへんしん中！`;
+    document.getElementById('magicSub').innerHTML = 'アプリ内で顔・肌・光をリアルAI解析中…<br>（約6〜15秒 そのまま待っててね）';
+    bar.style.width = '12%';
+    overlay.classList.add('show');
+
+    let pct = 12;
+    clearInterval(progressTimer);
+    progressTimer = setInterval(() => {
+      pct = Math.min(92, pct + (92 - pct) * 0.14);
+      bar.style.width = `${Math.round(pct)}%`;
+    }, 550);
+  }
+  function stopLoadingProgress() {
+    clearInterval(progressTimer);
+    document.getElementById('magicBar').style.width = '100%';
+    setTimeout(() => document.getElementById('magicOverlay').classList.remove('show'), 180);
+  }
+
+  async function runRealTransform() {
+    if (state.busy) return;
+    if (!state.sourceDataUrl) {
+      showToast('さきに しゃしんを とるか えらんでね！');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
+    }
+    if (!hasAiConfigured()) {
+      showToast('右上の「⚙️ AI設定」でWorker URLかAPIキーを入れてね！');
+      openParentModal();
+      return;
+    }
+    if (getTodayCount() >= state.cfg.dailyLimit) {
+      showToast(`きょうのAI上限（${state.cfg.dailyLimit}かい）に到達しました`);
+      return;
+    }
+
+    const customText = document.getElementById('freePrompt').value.trim();
+    let preset = PRESETS.find(p => p.id === state.selectedPresetId) || PRESETS[0];
+    if (!customText && preset.id === 'random') {
+      const pool = PRESETS.filter(p => p.id !== 'random');
+      preset = pool[Math.floor(Math.random() * pool.length)];
+    }
+
+    const title = customText ? customText : getDisplayTitle(preset);
+    const rarity = customText ? '★★★★★' : preset.rarity;
+    const powerLabel = customText ? 'むげん 9999' : preset.power;
+
+    const likenessDirective = state.likeness === 'strict'
+      ? 'STRICT IDENTITY PRESERVATION: Preserve the exact person\'s facial geometry, eye spacing, nose, smile, and authentic camera realism so it looks 100% undeniably like the same real person photographed in real life.'
+      : state.likeness === 'bold'
+        ? 'BOLD CINEMATIC TRANSFORMATION: Go all-out with breathtaking Hollywood VFX, dramatic lighting, and epic costume/environment transformation while still keeping the person\'s unmistakable facial likeness and spirit.'
+        : 'BALANCED REALISM: Keep strong recognizable likeness of the person while delivering a stunning, natural cinematic transformation.';
+
+    const promptText = customText
+      ? `Transform the exact person in this photograph into: "${customText}". ${likenessDirective} Output one ultra-high-quality vertical 3:4 portrait with natural lighting, realistic textures, and NO text or watermarks.`
+      : `${preset.buildPrompt(state.gender)} ${likenessDirective} Output one ultra-high-quality vertical 3:4 portrait with NO text or watermarks.`;
+
+    state.busy = true;
+    document.getElementById('btnTransformMobile').disabled = true;
+    document.getElementById('btnTransformDesktop').disabled = true;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    startLoadingProgress(title);
+    playFx('charge');
+
+    const banner = document.getElementById('resultBanner');
+    banner.classList.remove('error');
 
     try {
-      const cardUrl = await buildHiroCardImage(rawUrl, title, rarity, powerLabel);
-      const splitUrl = state.sourceDataUrl
-        ? await buildBeforeAfterCollage(state.sourceDataUrl, rawUrl, title)
-        : null;
+      const base64Data = state.sourceDataUrl.split(',')[1];
+      let result = null;
+
+      if (state.cfg.workerUrl && state.cfg.workerUrl.trim()) {
+        const resp = await fetch(state.cfg.workerUrl.trim(), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            imageBase64: base64Data,
+            mimeType: 'image/jpeg',
+            prompt: promptText,
+            gender: state.gender,
+            themeTitle: title,
+            preferredModel: state.cfg.model || ''
+          })
+        });
+        const json = await resp.json();
+        if (!resp.ok || !json.imageBase64) {
+          throw new Error(json.error || `Worker通信エラー (${resp.status})`);
+        }
+        result = json;
+      } else {
+        result = await callDirectGeminiImage(state.cfg.directKey.trim(), promptText, base64Data);
+      }
+
+      const rawUrl = `data:${result.mimeType || 'image/png'};base64,${result.imageBase64}`;
+      const [cardUrl, splitUrl] = await Promise.all([
+        buildHiroCardImage(rawUrl, title, rarity, powerLabel),
+        buildBeforeAfterCollage(state.sourceDataUrl, rawUrl, title)
+      ]);
 
       state.rawResultUrl = rawUrl;
       state.cardResultUrl = cardUrl;
@@ -1533,209 +1662,114 @@
       state.lastTitle = title;
       state.lastRarity = rarity;
       state.lastPower = powerLabel;
-      state.viewMode = 'card';
       state.compareOn = false;
 
+      incTodayCount();
       updateStageDisplay();
+
       document.getElementById('frameBar').classList.add('show');
       document.getElementById('resultActions').classList.add('show');
-      document.getElementById('btnViewSplit').classList.toggle('hidden', !splitUrl);
-      document.getElementById('btnToggleCompare').classList.toggle('hidden', !state.sourceDataUrl);
-
-      const banner = document.getElementById('resultBanner');
-      banner.classList.remove('error');
-      banner.innerHTML = `🎉 <b>${escapeHtml(title)}</b> のHIROカード完成！${noteText || ''}<br><span style="font-size:11px;color:#CFE0F5;">上の「◀▶ 比較」や「👥 前後2枚」もタップしてみてな！</span>`;
+      const modeLabel = result.mode === 'cf-free-ai'
+        ? '（Cloudflare無料AIエンジン使用）'
+        : result.mode === 'safe-fallback'
+          ? '（あんしん3D映画変換エンジン使用）'
+          : result.model ? `（${result.model}）` : '';
+      banner.innerHTML = `🔥 <b>${escapeHtml(title)}</b> へんしん完了！${escapeHtml(modeLabel)}<br><span style="font-size:11px;color:#CFE0F5;">「◀▶ 比較」や「👥 前後2枚」もワンタップで切り替えできるよ！</span>`;
       banner.classList.add('show');
       playFx('fanfare');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } finally {
-      document.getElementById('magicOverlay').classList.remove('show');
-    }
-  }
-
-  // ==============================
-  // 7. MASTER PROMPT BUILDER & TRANSFORM ROUTER
-  // ==============================
-  function getCurrentSelectionSpec() {
-    const customText = document.getElementById('freePrompt').value.trim();
-    let preset = PRESETS.find(p => p.id === state.selectedPresetId) || PRESETS[0];
-    if (!customText && preset.id === 'random') {
-      const pool = PRESETS.filter(p => p.id !== 'random');
-      preset = pool[Math.floor(Math.random() * pool.length)];
-    }
-    const title = customText ? customText : getDisplayTitle(preset);
-    const rarity = customText ? '★★★★★' : preset.rarity;
-    const powerLabel = customText ? 'むげん 9999' : preset.power;
-
-    const likenessTxt = state.likeness === 'strict'
-      ? '【そっくり度：本人最優先】元の人物の骨格・目の配置・鼻・笑顔のクセを100%忠実に維持し、絶対に別人にしないこと。'
-      : state.likeness === 'bold'
-        ? '【そっくり度：ド派手映画級】本人の面影はしっかり残しつつ、衣装・背景・エフェクトはハリウッド映画レベルで思い切りド派手に変身させること。'
-        : '【そっくり度：バランス】本人の面影と変身の迫力を自然な映画レベルで両立させること。';
-
-    const promptText = customText
-      ? `添付した写真を編集して、この人物を「${customText}」に超リアルに変身させてください。${likenessTxt} 文字や透かしは入れず、縦長（3:4）の高画質な1枚の画像として出力してください。`
-      : `${preset.buildPrompt(state.gender)} ${likenessTxt} 文字や枠は入れず、縦長（3:4）の高画質な1枚の画像として出力してください。`;
-
-    return { title, rarity, powerLabel, promptText };
-  }
-
-  async function handleMainTransformClick() {
-    const spec = getCurrentSelectionSpec();
-    state.lastTitle = spec.title;
-    state.lastRarity = spec.rarity;
-    state.lastPower = spec.powerLabel;
-    state.lastGeneratedPrompt = spec.promptText;
-
-    // MODE A: Gemini Pro Studio Mode (Default - 0 yen extra, best quality!)
-    if (state.cfg.runMode !== 'api_direct') {
-      playFx('charge');
-      document.getElementById('glTitle').textContent = `👑 「${spec.title}」Gemini Pro 起動`;
-      document.getElementById('glPromptBox').value = spec.promptText;
-      document.getElementById('glSaveSource').classList.toggle('hidden', !state.sourceDataUrl);
-      document.getElementById('geminiLaunchModal').classList.add('show');
-
-      const copied = await copyText(spec.promptText);
-      showToast(copied ? '✅ 最強プロンプトをコピー済み！STEP 2でGeminiを開いてね' : '📋 STEP 1の「コピー」を押してGeminiを開いてね');
-      return;
-    }
-
-    // MODE B: Direct API / Cloudflare Worker Mode (if enabled in settings)
-    await runApiTransform(spec);
-  }
-
-  // ==============================
-  // 8. OPTIONAL API / WORKER ENGINE
-  // ==============================
-  async function runApiTransform(spec) {
-    if (state.busy) return;
-    if (!state.sourceDataUrl) {
-      showToast('さきに しゃしんを とるか えらんでね！');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-      return;
-    }
-    const wUrl = state.cfg.workerUrl.trim();
-    const dKey = state.cfg.directKey.trim();
-    if (!wUrl && !dKey) {
-      showToast('⚙️ 設定からAPIキーを入れるか、Pro直結モードにしてね');
-      openParentModal();
-      return;
-    }
-    if (getTodayCount() >= state.cfg.dailyLimit) {
-      showToast(`きょうの上限（${state.cfg.dailyLimit}かい）に到達しました`);
-      return;
-    }
-
-    state.busy = true;
-    document.getElementById('magicText').textContent = `「${spec.title}」に リアルAI変身中…`;
-    document.getElementById('magicSub').textContent = 'API通信中（約6〜15秒）…';
-    document.getElementById('magicOverlay').classList.add('show');
-    playFx('charge');
-
-    const banner = document.getElementById('resultBanner');
-    try {
-      const base64Data = state.sourceDataUrl.split(',')[1];
-      let result = null;
-      if (wUrl) {
-        const resp = await fetch(wUrl, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            imageBase64: base64Data, mimeType: 'image/jpeg', prompt: spec.promptText,
-            gender: state.gender, themeTitle: spec.title, preferredModel: state.cfg.model || ''
-          })
-        });
-        const j = await resp.json();
-        if (!resp.ok || !j.imageBase64) throw new Error(j.error || `Workerエラー (${resp.status})`);
-        result = j;
-      } else {
-        result = await callDirectGeminiImage(dKey, spec.promptText, base64Data);
-      }
-      incTodayCount();
-      const rawUrl = `data:${result.mimeType || 'image/png'};base64,${result.imageBase64}`;
-      await finalizeResultImage(rawUrl, spec.title, spec.rarity, spec.powerLabel, '');
     } catch (err) {
+      console.error(err);
+      const msg = String(err.message || err);
+      let hint = '「⚙️ AI設定」の③プルダウンで別モデルを選ぶか、「🧪 接続テスト」で確認してください。';
+      if (/quota|429|RESOURCE_EXHAUSTED|limit/i.test(msg)) {
+        hint = '【原因】現在のAPIキーでは画像生成枠が上限(0回)です。別モデルを③プルダウンで試すか、Cloudflare Worker（無料AIバインディング対応のworker.js）経由に切り替えてください。';
+      } else if (/SAFETY|PROHIBITED|BLOCK/i.test(msg)) {
+        hint = '【原因】AIの安全フィルターが発動しました。「🔥 ド派手」に切り替えるか、別の写真で試してみてください。';
+      } else if (/API key|403|401/i.test(msg)) {
+        hint = '【原因】APIキーが無効です。「⚙️ AI設定」でキーを確認してください。';
+      }
       banner.classList.add('error');
-      banner.innerHTML = `⚠️ <b>API変身エラー</b><br>無料API枠が0回制限の場合は、右上の「⚙️ 設定」で<b>「👑 Gemini Pro直結スタジオ（追加0円）」</b>に戻すとすぐ最高画質で遊べます！<br><span style="font-size:10px;opacity:0.85;">詳細: ${escapeHtml(String(err.message || err).slice(0, 200))}</span>`;
+      banner.innerHTML = `⚠️ <b>リアルAI変身エラー</b><br>${hint}<br><span style="font-size:10px;opacity:0.85;">詳細: ${escapeHtml(msg.slice(0, 220))}</span>`;
       banner.classList.add('show');
-      showToast('API枠制限エラー（Pro直結モードなら0円で動きます）');
+      showToast('AI変身エラー（画面下の原因を確認してね）');
     } finally {
       state.busy = false;
-      document.getElementById('magicOverlay').classList.remove('show');
+      document.getElementById('btnTransformMobile').disabled = false;
+      document.getElementById('btnTransformDesktop').disabled = false;
+      stopLoadingProgress();
     }
   }
 
-  async function callDirectGeminiImage(apiKey, promptText, base64Data) {
-    const models = state.cfg.model
-      ? [state.cfg.model, ...DEFAULT_MODELS.filter(m => m !== state.cfg.model)]
-      : [...DEFAULT_MODELS];
-    const payload = JSON.stringify({
-      contents: [{ role: 'user', parts: [{ text: promptText }, { inlineData: { mimeType: 'image/jpeg', data: base64Data } }] }],
-      generationConfig: { responseModalities: ['IMAGE', 'TEXT'] }
+  // ==============================
+  // 8. DIAGNOSTIC TEST (Auto-populates ③ Dropdown!)
+  // ==============================
+  function syncModelDropdown(models) {
+    if (!models || !models.length) return;
+    const sel = document.getElementById('cfgModelSelect');
+    const currentVal = sel.value;
+    const existing = new Set(Array.from(sel.options).map(o => o.value));
+    models.forEach(m => {
+      if (!existing.has(m)) {
+        const opt = document.createElement('option');
+        opt.value = m;
+        opt.textContent = `${m}（自動検出）`;
+        sel.appendChild(opt);
+      }
     });
-    const errors = [];
-    for (const model of models) {
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
-      try {
-        const r = await fetch(url, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: payload
-        });
-        const j = await r.json();
-        const imgPart = (j?.candidates?.[0]?.content?.parts || []).find(p => p.inlineData && p.inlineData.data);
-        if (imgPart) return { imageBase64: imgPart.inlineData.data, mimeType: imgPart.inlineData.mimeType || 'image/png', model };
-        errors.push(`${model}: ${j?.error?.message || 'NO_IMAGE'}`);
-      } catch (e) { errors.push(`${model}: ${e.message}`); }
-    }
-    throw new Error(errors.slice(0, 3).join(' / '));
+    sel.value = currentVal;
   }
 
   async function runAiDiagnostic() {
     const diag = document.getElementById('diagBox');
     diag.classList.add('show');
-    diag.textContent = '🧪 接続＆モデル一覧を取得中...';
+    diag.textContent = '🧪 接続＆利用可能モデルを診断中...';
+
     const wUrl = document.getElementById('cfgWorkerUrl').value.trim();
     const dKey = document.getElementById('cfgDirectKey').value.trim();
 
-    const syncDropdown = (models) => {
-      if (!models || !models.length) return;
-      const sel = document.getElementById('cfgModelSelect');
-      const currentVal = sel.value;
-      const existing = new Set(Array.from(sel.options).map(o => o.value));
-      models.forEach(m => {
-        if (!existing.has(m)) {
-          const opt = document.createElement('option');
-          opt.value = m; opt.textContent = `${m}（自動検出）`;
-          sel.appendChild(opt);
-        }
-      });
-      sel.value = currentVal;
-    };
-
     if (wUrl) {
       try {
-        const r = await fetch(wUrl, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ action: 'ping' }) });
+        const r = await fetch(wUrl, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'ping' })
+        });
         const j = await r.json();
-        syncDropdown(j.imageModels);
+        syncModelDropdown(j.imageModels);
         diag.textContent = r.ok
-          ? `✅ Worker接続OK！\n③のプルダウンに検出モデルを反映しました:\n${(j.imageModels || []).join('\n')}`
-          : `❌ Workerエラー (${r.status})`;
-      } catch (e) { diag.textContent = `❌ Worker通信不可: ${e.message}`; }
+          ? `✅ Cloudflare Worker 接続OK！\nGeminiキー: ${j.hasKey ? '設定済み' : '未設定'}\nCloudflare無料AI(AIバインディング): ${j.hasCfAi ? '有効✅（無料枠自動救済ON）' : '未接続（任意）'}\n画像モデル候補（③プルダウン反映済）:\n${(j.imageModels || []).join('\n') || '（候補なし）'}`
+          : `❌ Worker応答エラー (${r.status}): ${JSON.stringify(j)}`;
+      } catch (e) {
+        diag.textContent = `❌ Worker通信不可: ${e.message}`;
+      }
       return;
     }
+
     if (dKey) {
-      try {
-        const r = await fetch('https://generativelanguage.googleapis.com/v1beta/models', { headers: { 'x-goog-api-key': dKey } });
-        const j = await r.json();
-        if (!r.ok) { diag.textContent = `❌ キーエラー (${r.status}): ${j?.error?.message || ''}`; return; }
-        const imgModels = (j.models || []).map(m => m.name.replace('models/', '')).filter(n => /image/i.test(n));
-        syncDropdown(imgModels);
-        diag.textContent = `✅ キー有効！検出したモデルを③のプルダウンに反映済み:\n${imgModels.join('\n')}`;
-      } catch (e) { diag.textContent = `❌ 通信エラー: ${e.message}`; }
+      const logs = [];
+      for (const mode of ['header', 'query']) {
+        try {
+          const url = mode === 'header'
+            ? 'https://generativelanguage.googleapis.com/v1beta/models'
+            : `https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(dKey)}`;
+          const opts = mode === 'header' ? { headers: { 'x-goog-api-key': dKey } } : {};
+          const r = await fetch(url, opts);
+          const j = await r.json();
+          if (r.ok) {
+            const imgModels = (j.models || []).map(m => m.name.replace('models/', '')).filter(n => /image/i.test(n));
+            syncModelDropdown(imgModels);
+            diag.textContent = `✅ Gemini APIキー有効！（${mode}認証OK）\n検出した画像モデル（③プルダウンに自動反映済）:\n${imgModels.length ? imgModels.join('\n') : '（自動候補を使用）'}`;
+            return;
+          }
+          logs.push(`${mode} ${r.status}: ${j?.error?.message || 'error'}`);
+        } catch (e) {
+          logs.push(`${mode}: ${e.message}`);
+        }
+      }
+      diag.textContent = `❌ 接続テスト失敗:\n${logs.join('\n')}`;
       return;
     }
-    diag.textContent = '💡 現在は「👑 Gemini Pro直結スタジオ」ならAPIキー不要・追加0円でそのまま遊べます！';
+    diag.textContent = '⚠️ ①Worker URL か ②Gemini APIキー を入力してから押してください。';
   }
 
   // ==============================
@@ -1770,16 +1804,15 @@
   }
 
   document.getElementById('btnParent').addEventListener('click', openParentModal);
+  document.getElementById('btnBannerSetup').addEventListener('click', openParentModal);
   document.getElementById('pmClose').addEventListener('click', () => document.getElementById('parentModal').classList.remove('show'));
 
   document.getElementById('btnUnlockPin').addEventListener('click', () => {
     if (document.getElementById('pinInput').value === state.cfg.pin) {
       document.getElementById('pinGate').classList.add('hidden');
       document.getElementById('parentBody').classList.remove('hidden');
-      document.getElementById('cfgRunMode').value = state.cfg.runMode || 'pro_studio';
       document.getElementById('cfgWorkerUrl').value = state.cfg.workerUrl || '';
       document.getElementById('cfgDirectKey').value = state.cfg.directKey || '';
-      // Ensure saved custom model exists in dropdown before selecting
       const sel = document.getElementById('cfgModelSelect');
       if (state.cfg.model && !Array.from(sel.options).some(o => o.value === state.cfg.model)) {
         const opt = document.createElement('option');
@@ -1795,7 +1828,6 @@
   });
 
   document.getElementById('btnSaveCfg').addEventListener('click', () => {
-    state.cfg.runMode = document.getElementById('cfgRunMode').value;
     state.cfg.workerUrl = document.getElementById('cfgWorkerUrl').value.trim();
     state.cfg.directKey = document.getElementById('cfgDirectKey').value.trim();
     state.cfg.model = document.getElementById('cfgModelSelect').value;
@@ -1804,54 +1836,12 @@
     if (newPin.length >= 4) state.cfg.pin = newPin;
     saveConfig();
     document.getElementById('parentModal').classList.remove('show');
-    showToast('設定を保存しました！');
+    showToast('AI設定を保存しました！');
   });
 
   document.getElementById('btnTestAi').addEventListener('click', runAiDiagnostic);
-  document.getElementById('btnResetQuota').addEventListener('click', () => { resetTodayCount(); showToast('カウントを0に戻しました'); });
+  document.getElementById('btnResetQuota').addEventListener('click', () => { resetTodayCount(); showToast('今日のAIカウントを0に戻しました'); });
 
-  // Gemini Pro Launch Modal events
-  document.getElementById('glClose').addEventListener('click', () => document.getElementById('geminiLaunchModal').classList.remove('show'));
-  document.getElementById('glRecopy').addEventListener('click', async () => {
-    playFx('tap');
-    const ok = await copyText(state.lastGeneratedPrompt);
-    showToast(ok ? '✅ プロンプトをコピーしました！' : '上の枠を長押ししてコピーしてね');
-  });
-  document.getElementById('glSaveSource').addEventListener('click', () => {
-    playFx('tap');
-    if (state.sourceDataUrl) downloadOrShare(state.sourceDataUrl, 'もとの写真');
-  });
-  document.getElementById('glOpenGemini').addEventListener('click', async () => {
-    playFx('tap');
-    await copyText(state.lastGeneratedPrompt);
-    window.open('https://gemini.google.com/app', '_blank', 'noopener');
-  });
-  document.getElementById('glImportNow').addEventListener('click', () => {
-    playFx('tap');
-    document.getElementById('inputImportResult').click();
-  });
-  document.getElementById('btnQuickImport').addEventListener('click', () => {
-    playFx('tap');
-    const spec = getCurrentSelectionSpec();
-    state.lastTitle = spec.title;
-    state.lastRarity = spec.rarity;
-    state.lastPower = spec.powerLabel;
-    document.getElementById('inputImportResult').click();
-  });
-  document.getElementById('inputImportResult').addEventListener('change', async (e) => {
-    const file = e.target.files[0];
-    e.target.value = '';
-    if (!file) return;
-    document.getElementById('geminiLaunchModal').classList.remove('show');
-    try {
-      const importedUrl = await readFileAsNormalizedDataUrl(file);
-      await finalizeResultImage(importedUrl, state.lastTitle, state.lastRarity, state.lastPower, '（Gemini Pro 最高画質）');
-    } catch (err) {
-      showToast('変身写真の読み込みに失敗しました');
-    }
-  });
-
-  // Main Tabs & Controls
   document.querySelectorAll('.nav-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       playFx('tap');
@@ -1874,8 +1864,8 @@
 
   document.getElementById('btnTakePhoto').addEventListener('click', () => { playFx('tap'); document.getElementById('inputCamera').click(); });
   document.getElementById('btnPickAlbum').addEventListener('click', () => { playFx('tap'); document.getElementById('inputAlbum').click(); });
-  document.getElementById('inputCamera').addEventListener('change', (e) => { handleSourceFile(e.target.files[0]); e.target.value = ''; });
-  document.getElementById('inputAlbum').addEventListener('change', (e) => { handleSourceFile(e.target.files[0]); e.target.value = ''; });
+  document.getElementById('inputCamera').addEventListener('change', (e) => { handleFileInput(e.target.files[0]); e.target.value = ''; });
+  document.getElementById('inputAlbum').addEventListener('change', (e) => { handleFileInput(e.target.files[0]); e.target.value = ''; });
 
   document.querySelectorAll('[data-gender]').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -1919,9 +1909,9 @@
   document.getElementById('btnChainUse').addEventListener('click', () => {
     if (!state.rawResultUrl) return;
     setSourcePhoto(state.rawResultUrl);
-    showToast('🔁 この変身写真を元にして、さらに次の変身ができるよ！');
+    showToast('🔁 この変身写真をもとに、さらに次の変身ができるよ！');
   });
-  document.getElementById('btnReroll').addEventListener('click', handleMainTransformClick);
+  document.getElementById('btnReroll').addEventListener('click', runRealTransform);
 
   document.getElementById('btnMic').addEventListener('click', (e) => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -1941,8 +1931,8 @@
     rec.start();
   });
 
-  document.getElementById('btnTransformMobile').addEventListener('click', handleMainTransformClick);
-  document.getElementById('btnTransformDesktop').addEventListener('click', handleMainTransformClick);
+  document.getElementById('btnTransformMobile').addEventListener('click', runRealTransform);
+  document.getElementById('btnTransformDesktop').addEventListener('click', runRealTransform);
 
   document.getElementById('btnSaveZukan').addEventListener('click', async () => {
     const url = getActiveExportUrl();
